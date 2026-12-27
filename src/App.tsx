@@ -27,22 +27,28 @@ export default function App(){
  async function addCard(){if(!cardName.trim())return;setBusy(true);const {error}=await supabase.from("finance_cards").insert({user_id:session.user.id,name:cardName.trim(),closing_day:closing?Number(closing):null,due_day:due?Number(due):null});if(error)setMessage(error.message);else{setShowCard(false);setCardName("");setClosing("");setDue("");await load()}setBusy(false)}
  async function addStatement(){if(!statementCard||!totalAmount||Number(totalAmount)<=0){setMessage("Ingresá un total válido.");return}const [y,m]=selectedMonth.split("-").map(Number);const start=new Date(y,m-1,1).toISOString().slice(0,10),end=new Date(y,m,0).toISOString().slice(0,10);setBusy(true);const {error}=await supabase.from("finance_card_statements").upsert({user_id:session.user.id,card_id:statementCard,period_start:start,period_end:end,due_date:dueDate||null,total_amount:Number(totalAmount),paid_amount:0},{onConflict:"card_id,period_end"});if(error)setMessage(error.message);else{setShowStatement(false);setTotalAmount("");setSelectedCardId(statementCard);await load();setMessage("Resumen mensual guardado.")}setBusy(false)}
  async function payStatement(){
-  if(!paying||!payAmount||Number(payAmount)<=0)return;
-  const remaining=Number(paying.total_amount)-Number(paying.paid_amount);
+  if(!paying||payAmount==="")return;
   const value=Number(payAmount);
-  if(value>remaining){setMessage("El pago no puede superar el saldo pendiente.");return;}
+  if(!Number.isFinite(value)||value<0||value>Number(paying.total_amount)){setMessage("El pago debe estar entre $0 y el total del resumen.");return;}
   setBusy(true);
-  const {error}=await supabase.from("finance_card_statements").update({paid_amount:Number(paying.paid_amount)+value}).eq("id",paying.id).eq("user_id",session.user.id);
-  if(error){
-   setMessage(error.message);
-  }else{
-   const card=cards.find(c=>c.id===paying.card_id);
-   const tr=await supabase.from("finance_transactions").insert({user_id:session.user.id,kind:"card_payment",amount:value,description:"Pago resumen "+(card?.name||"tarjeta"),category:"Pago de tarjeta",occurred_on:today(),source:"manual"});
-   setPaying(null);
-   setPayAmount("");
-   await load();
-   setMessage(tr.error?"El resumen se actualizó, pero no se pudo registrar el movimiento: "+tr.error.message:"Pago registrado. El saldo pendiente queda para el próximo mes.");
+  let transactionId=paying.payment_transaction_id||null;
+  let txError:string|null=null;
+  if(value===0&&transactionId){
+   const removed=await supabase.from("finance_transactions").delete().eq("id",transactionId).eq("user_id",session.user.id);
+   if(removed.error)txError=removed.error.message;else transactionId=null;
+  }else if(value>0&&transactionId){
+   const updated=await supabase.from("finance_transactions").update({amount:value,description:"Pago resumen "+(cards.find(c=>c.id===paying.card_id)?.name||"tarjeta")}).eq("id",transactionId).eq("user_id",session.user.id);
+   if(updated.error)txError=updated.error.message;
+  }else if(value>0){
+   const inserted=await supabase.from("finance_transactions").insert({user_id:session.user.id,kind:"card_payment",amount:value,description:"Pago resumen "+(cards.find(c=>c.id===paying.card_id)?.name||"tarjeta"),category:"Pago de tarjeta",occurred_on:today(),source:"manual"}).select("id").single();
+   if(inserted.error)txError=inserted.error.message;else transactionId=inserted.data.id;
   }
+  if(!txError){
+   const {error}=await supabase.from("finance_card_statements").update({paid_amount:value,payment_transaction_id:transactionId}).eq("id",paying.id).eq("user_id",session.user.id);
+   if(error)txError=error.message;
+  }
+  if(txError)setMessage("No se pudo guardar el pago: "+txError);
+  else{setPaying(null);setPayAmount("");await load();setMessage("Pago actualizado. El saldo pendiente se recalculó.");}
   setBusy(false);
  }
  if(!session)return <main className="auth"><section className="auth-card"><div className="brand-mark">SC</div><p className="eyebrow">TUS FINANZAS, EN ORDEN</p><h1>Mi Balance</h1><p className="muted">Ingresos, gastos y tarjetas en un solo lugar.</p><label>Correo electrónico</label><input type="email" value={email} onChange={e=>setEmail(e.target.value)} placeholder="tu@email.com"/><label>Contraseña</label><input type="password" value={password} onChange={e=>setPassword(e.target.value)} placeholder="Tu contraseña"/><button disabled={busy||!email||!password} onClick={()=>auth("in")}>Iniciar sesión</button><button className="secondary" disabled={busy||!email||!password} onClick={()=>auth("up")}>Crear cuenta</button><div className="or">o</div><button className="google" onClick={google}>Continuar con Google</button>{message&&<p className="notice">{message}</p>}<small>Tu información financiera es privada y está protegida por tu cuenta.</small></section></main>;
