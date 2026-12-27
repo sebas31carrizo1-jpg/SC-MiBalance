@@ -41,3 +41,49 @@ button:active{transform:translateY(1px)}
  .month-actions{display:grid;grid-template-columns:1fr}
  .month-actions button{width:100%}
 }
+
+
+/* Rediseño celeste claro: paleta suave y controles discretos */
+:root{color:#294454;background:#f3f9fc}
+body{background:#f3f9fc}
+.shell{background:#f3f9fc}
+button{background:#dceff8;color:#24566b;border:1px solid #cce5f1;box-shadow:none}
+button:hover{background:#cfe8f4}
+.hero{background:linear-gradient(135deg,#dff2fb 0%,#c9e8f7 100%);color:#24495d;border:1px solid #c5e2ef;box-shadow:0 8px 24px #6eabc018}
+.hero .eyebrow,.hero-stats span,.hero-sub{color:#587f91}
+.hero-stats{border-top-color:#a9d1e2}
+.hero-symbol{background:#b9deef;color:#326c84}
+.tabs{background:#e4f1f7}
+.tabs button{background:transparent;border:1px solid transparent;color:#668494}
+.tabs button.active{background:#fff;color:#286b86;border-color:#dcecf3;box-shadow:0 2px 8px #5085a012}
+.tabs span{background:#e0f0f7;color:#376e85}
+.summary-grid article,.panel,.card-month,.statement,.card-item,.month-panel{background:#fff;border-color:#deedf3}
+.add{background:#d8edf7;color:#27677f;border:1px solid #c6e2ee}
+.add:hover{background:#c9e6f3}
+.card-picker button{background:#e8f4f9;color:#53798a;border:1px solid #d6eaf2;border-radius:13px;box-shadow:none}
+.card-picker button.picked{background:#cce9f6;color:#205e78;border:1px solid #a9d5e8;box-shadow:0 2px 7px #6da8c018}
+.month-panel input,.modal input,.modal select{background:#f8fcfe;border-color:#d8eaf2;color:#294454}
+.month-payment-grid{background:#f0f7fa}
+.carry-box{background:#fff1ef;border-color:#f4d8d2}
+.month-actions button:not(.outline){background:#d6edf8;color:#245d75;border:1px solid #c1e1ef}
+.month-actions .outline,.outline{background:#f0f7fa;color:#326b82;border:1px solid #d5e8f0}
+.edit-tx{background:#eaf5fa;color:#326b82;border:1px solid #d4e8f1}
+.delete-tx{background:#fff3f1;color:#bb675d;border:1px solid #f1dcd8}
+.close{background:#edf5f8;color:#557482;border:1px solid #deebf0}
+.toggle{background:#edf5f8}
+.toggle button{background:transparent;color:#6b8793;border:1px solid transparent}
+.toggle .selected{background:white;color:#2b6d86;border-color:#e0edf2}
+.modal{border:1px solid #deedf3;box-shadow:0 18px 55px #23485a20}
+.status{background:#e7f5f8;color:#36798c}
+.status.due{background:#fff1e8;color:#b66b35}
+.status.paid{background:#e8f6f1;color:#21856f}
+.toast{background:#dceff7;color:#28586c;border:1px solid #c5e3ef}
+.track{background:#edf5f8}
+.tx{border-bottom-color:#e6f0f4}
+.tx-icon{background:#fff1ef}
+.income-icon{background:#e8f6f1}
+@media(max-width:420px){
+ .card-picker{gap:7px}
+ .card-picker button{font-size:13px;padding:10px 12px;border-radius:11px}
+ .month-actions button{font-size:12px}
+}
