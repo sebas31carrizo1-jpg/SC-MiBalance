@@ -87,3 +87,18 @@ button:hover{background:#cfe8f4}
  .card-picker button{font-size:13px;padding:10px 12px;border-radius:11px}
  .month-actions button{font-size:12px}
 }
+
+
+/* Sección de préstamos: activos por cobrar */
+.loan-hero{background:linear-gradient(135deg,#dff2fb,#c9e8f7);color:#24495d;border:1px solid #c5e2ef}
+.loan-hero .eyebrow,.loan-hero .hero-sub,.loan-hero .hero-stats span{color:#587f91}
+.loan-hero .hero-stats{border-top-color:#a9d1e2}
+.loan-row{padding:18px 0;border-bottom:1px solid #e4eff4}
+.loan-head,.loan-progress,.loan-actions{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.loan-head b{display:block;font-size:16px}
+.loan-head small,.loan-progress{display:block;color:#8098a3;font-size:12px;margin-top:5px}
+.loan-progress{display:flex;margin:14px 0 8px}
+.loan-actions{justify-content:flex-end;margin-top:14px;flex-wrap:wrap}
+.loan-actions .add{padding:10px 14px;font-size:13px}
+.loan-row .track{height:7px;border-radius:10px;overflow:hidden;background:#edf5f8}
+.loan-row .track i{display:block;height:100%;border-radius:10px;background:#70b9d6}
