@@ -5,3 +5,39 @@
 .car-net{display:block;font-size:clamp(34px,8vw,46px);font-weight:800;letter-spacing:-1.5px;margin:14px 0 4px;color:#243b48}.car-net.positive{color:#138c70}.car-net.negative{color:#dc6658}.integration-line{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:9px 0;border-top:1px solid #e7eef0}.integration-note{font-size:12px;color:#81959d;margin-top:12px;line-height:1.5}
 
 .tx-end{display:flex;flex-direction:column;align-items:flex-end;gap:6px;min-width:76px}.edit-tx{border:1px solid #d8e7eb;background:#edf5f6;color:#176e82;border-radius:8px;padding:5px 10px;font-size:12px;font-weight:700;min-height:28px}.tx{gap:10px}
+
+
+/* Acciones compactas y consistentes */
+button{transition:background .18s ease,border-color .18s ease,transform .18s ease,box-shadow .18s ease}
+button:active{transform:translateY(1px)}
+.tx-end{min-width:0;max-width:46%;gap:7px}
+.tx-end>strong{font-size:13px;line-height:1.25;text-align:right;overflow-wrap:anywhere}
+.tx-actions,.statement-actions{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:6px}
+.tx-actions button,.statement-actions button{appearance:none;border-radius:9px;padding:7px 10px;min-height:32px;font-size:11px;line-height:1.1;font-weight:700;white-space:nowrap;box-shadow:none}
+.edit-tx{background:#f0f7f8;color:#176e82;border:1px solid #dcebed}
+.edit-tx:hover{background:#e3f1f3;border-color:#bfdde2}
+.delete-tx{background:#fff3f1;color:#c45e51;border:1px solid #f3d8d3}
+.delete-tx:hover{background:#ffe8e4;border-color:#eec6be}
+.statement-actions{justify-content:flex-start;border-top:1px solid #edf1f2;padding-top:12px;margin-top:4px}
+.statement-actions button{flex:0 1 auto}
+.month-actions button{min-height:42px;border-radius:12px;padding:10px 13px;font-size:12px}
+.month-actions .outline{border:1px solid #dcebed;background:#f1f7f8;color:#17677a}
+.add{min-height:38px;border-radius:11px;padding:9px 13px;font-size:12px}
+.close{width:34px;height:34px;display:grid;place-items:center;border-radius:10px;padding:0;font-size:21px}
+.modal>button:last-child{min-height:44px;border-radius:12px}
+@media(max-width:420px){
+ .tx{align-items:flex-start;gap:8px}
+ .tx-icon{width:34px;height:34px}
+ .tx-info{padding-top:2px}
+ .tx-info b{font-size:11px;line-height:1.35}
+ .tx-info span{font-size:9px}
+ .tx-end{max-width:42%;padding-top:2px}
+ .tx-end>strong{font-size:11px}
+ .tx-actions{gap:4px}
+ .tx-actions button,.statement-actions button{padding:6px 8px;min-height:29px;font-size:10px}
+ .statement-actions{justify-content:flex-start}
+ .statement-actions button{flex:1 1 calc(50% - 6px)}
+ .statement-actions .delete-tx{flex-basis:100%}
+ .month-actions{display:grid;grid-template-columns:1fr}
+ .month-actions button{width:100%}
+}
