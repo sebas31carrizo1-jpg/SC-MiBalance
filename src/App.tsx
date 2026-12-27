@@ -4,7 +4,7 @@ type Tx={id:string;kind:string;amount:number;description:string;category:string;
 type Card={id:string;name:string;closing_day:number|null;due_day:number|null};
 type Statement={id:string;card_id:string;period_start:string;period_end:string;due_date:string|null;total_amount:number;paid_amount:number;payment_transaction_id:string|null};
 const money=(n:number)=>new Intl.NumberFormat("es-AR",{style:"currency",currency:"ARS",maximumFractionDigits:0}).format(n);
-const digits=(s:string)=>s.replace(/\\D/g,"");
+const digits=(s:string)=>s.replace(/\D/g,"");
 const formatAmount=(s:string)=>{const d=digits(s);return d?new Intl.NumberFormat("es-AR",{maximumFractionDigits:0}).format(Number(d)):"";};
 const amountValue=(s:string)=>Number(digits(s)||0);
 const today=()=>new Date().toISOString().slice(0,10);
