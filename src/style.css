@@ -119,7 +119,7 @@ button:hover{background:#cfe8f4}
 .rate-grid strong{font-size:22px;color:#2b6578}
 .rate-panel .outline{padding:9px 13px}
 
-.savings-summary-tile{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:8px;width:100%;min-height:145px;padding:20px 22px;background:#fff;color:#203442;border:1px solid #d8eaf1;border-radius:18px;text-align:left;box-shadow:none}
-.savings-summary-tile>span{font-size:14px;color:#78929d;font-weight:500}
-.savings-summary-tile strong{font-size:clamp(22px,5.5vw,29px);color:#138a70;line-height:1.15}
-.savings-summary-tile small{font-size:12px;line-height:1.45;color:#91a5ad;font-weight:500}
+.summary-grid .savings-summary-tile{display:grid;grid-template-rows:auto auto auto;align-content:center;justify-items:start;gap:5px;width:100%;min-width:0;min-height:0;height:auto;padding:14px;background:#fff;color:#203442;border:1px solid #e7eef0;border-radius:15px;text-align:left;box-shadow:none}
+.summary-grid .savings-summary-tile>span{font-size:11px;color:#718a92;font-weight:500}
+.summary-grid .savings-summary-tile strong{font-size:clamp(15px,4vw,19px);color:#138a70;line-height:1.2;overflow-wrap:anywhere}
+.summary-grid .savings-summary-tile small{font-size:10px;line-height:1.35;color:#9aaab0;font-weight:500}
