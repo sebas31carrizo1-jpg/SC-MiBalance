@@ -123,3 +123,5 @@ button:hover{background:#cfe8f4}
 .summary-grid .savings-summary-tile>span{font-size:11px;color:#718a92;font-weight:500}
 .summary-grid .savings-summary-tile strong{font-size:clamp(15px,4vw,19px);color:#138a70;line-height:1.2;overflow-wrap:anywhere}
 .summary-grid .savings-summary-tile small{font-size:10px;line-height:1.35;color:#9aaab0;font-weight:500}
+
+.privacy-toggle{width:48px;height:48px;min-width:48px;padding:0;display:grid;place-items:center;border-radius:50%;background:#b9deef;color:#326c84;border:1px solid #a9d5e8;box-shadow:none}.privacy-toggle:hover{background:#a9d5e8}.privacy-toggle svg{display:block}
