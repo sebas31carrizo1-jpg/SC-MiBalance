@@ -130,3 +130,16 @@ button:hover{background:#cfe8f4}
 .privacy-mode .hero h1,.privacy-mode .hero-stats b,.privacy-mode .summary-grid strong,.privacy-mode .summary-grid small,.privacy-mode .category-row b,.privacy-mode .car-net,.privacy-mode .integration-line b,.privacy-mode .tx-end strong,.privacy-mode .month-amount strong,.privacy-mode .month-payment-grid b,.privacy-mode .carry-box strong,.privacy-mode .statement-numbers b,.privacy-mode .statement .section-head > b,.privacy-mode .loan-card .section-head strong,.privacy-mode .loan-payment-line b,.privacy-mode .rate-grid strong,.privacy-mode .savings-summary-tile small{color:transparent!important;text-shadow:none!important;position:relative}
 .privacy-mode .hero h1::after,.privacy-mode .hero-stats b::after,.privacy-mode .summary-grid strong::after,.privacy-mode .summary-grid small::after,.privacy-mode .category-row b::after,.privacy-mode .car-net::after,.privacy-mode .integration-line b::after,.privacy-mode .tx-end strong::after,.privacy-mode .month-amount strong::after,.privacy-mode .month-payment-grid b::after,.privacy-mode .carry-box strong::after,.privacy-mode .statement-numbers b::after,.privacy-mode .statement .section-head > b::after,.privacy-mode .loan-card .section-head strong::after,.privacy-mode .loan-payment-line b::after,.privacy-mode .rate-grid strong::after,.privacy-mode .savings-summary-tile small::after{content:"••••••";color:#315c70;position:absolute;inset:0;white-space:nowrap}
 .privacy-mode .positive::after{color:#16866f}.privacy-mode .negative::after{color:#d86e5e}.privacy-mode .chart .bars{visibility:hidden}
+
+
+/* Historial completo de movimientos */
+.history-filters{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0}
+.history-filters>input,.history-filters>select,.history-dates input{width:100%;min-width:0}
+.history-dates{display:grid;grid-template-columns:1fr 1fr;gap:8px;grid-column:1/-1}
+.history-dates label{display:flex;flex-direction:column;gap:6px;color:var(--muted,#718096);font-size:12px}
+.history-totals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:16px 0}
+.history-totals>div{min-width:0;padding:12px;border-radius:12px;background:var(--soft,#f2f7f9);display:flex;flex-direction:column;gap:6px}
+.history-totals span,.history-count{font-size:12px;color:var(--muted,#718096)}
+.history-totals b{font-size:clamp(12px,3.4vw,17px);overflow-wrap:anywhere}
+.history-count{margin:8px 0 14px}
+@media(max-width:520px){.history-filters{grid-template-columns:1fr}.history-dates{grid-column:auto}.history-totals{gap:6px}.history-totals>div{padding:9px 7px}}
